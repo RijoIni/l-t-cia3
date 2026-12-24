@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Buttons</title>
+</head>
+<body>
+
+    <h2>Quiz Answers</h2>
+
+    <div id="quiz"></div>
+
+    <script>
+        let answers = ["HTML", "CSS", "JavaScript", "Python"];
+
+        let div = document.getElementById("quiz");
+
+        answers.forEach(answer => {
+            let button = document.createElement("button");
+
+            button.textContent = answer;
+
+            div.appendChild(button);
+        });
+    </script>
+
+</body>
+</html>

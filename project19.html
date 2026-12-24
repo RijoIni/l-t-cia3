@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Scoring</title>
+</head>
+<body>
+
+    <h2>Quiz Scoring</h2>
+
+    <button onclick="checkAnswer(true)">
+        Correct Answer
+    </button>
+
+    <button onclick="checkAnswer(false)">
+        Wrong Answer
+    </button>
+
+    <p id="score">Score: 0</p>
+
+    <script>
+        let score = 0;
+
+        function checkAnswer(isCorrect) {
+            if (isCorrect) {
+                score += 2;
+            }
+
+            document.getElementById("score").innerHTML =
+                "Score: " + score;
+        }
+    </script>
+
+</body>
+</html>

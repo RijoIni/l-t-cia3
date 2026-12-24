@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Integrated Quiz</title>
+</head>
+<body>
+
+    <h2>Integrated Quiz Application</h2>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <p id="score">Score: 0</p>
+
+    <script>
+        let quiz = [
+            {
+                question: "What is HTML?",
+                options: ["Language", "Browser", "Database", "OS"],
+                answer: "Language"
+            },
+            {
+                question: "What is CSS?",
+                options: ["Styling", "Programming", "Database", "Browser"],
+                answer: "Styling"
+            },
+            {
+                question: "What is JavaScript?",
+                options: ["Language", "OS", "Hardware", "Network"],
+                answer: "Language"
+            }
+        ];
+
+        let score = 0;
+
+        let random = Math.floor(Math.random() * quiz.length);
+
+        let q = quiz[random];
+
+        document.getElementById("question").innerHTML = q.question;
+
+        q.options.forEach(option => {
+
+            let button = document.createElement("button");
+
+            button.textContent = option;
+
+            button.onclick = function() {
+
+                if (option === q.answer) {
+                    score += 2;
+                }
+
+                document.getElementById("score").innerHTML =
+                    "Score: " + score;
+
+                button.disabled = true;
+            };
+
+            document.getElementById("options").appendChild(button);
+
+        });
+    </script>
+
+</body>
+</html>

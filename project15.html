@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Application</title>
+</head>
+<body>
+
+    <h2>Weather Information</h2>
+
+    <div id="weather">Loading...</div>
+
+    <script>
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=13.08&longitude=80.27&current=temperature_2m")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("weather").innerHTML =
+                    "City: Chennai<br>Temperature: " +
+                    data.current.temperature_2m + "°C";
+            })
+            .catch(error => console.log(error));
+    </script>
+
+</body>
+</html>
